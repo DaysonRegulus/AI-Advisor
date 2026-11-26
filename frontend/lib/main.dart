@@ -12,6 +12,7 @@ import 'providers/refresh_provider.dart';
 import 'providers/calorie_provider.dart';
 import 'features/authentication/screens/auth_wrapper.dart';
 import 'features/authentication/providers/auth_provider.dart';
+import 'core/theme/neo_theme.dart';
 import 'core/services/navigation_service.dart';
 import 'locator.dart';
 
@@ -39,12 +40,10 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => CalorieProvider()),
       ],
       child: MaterialApp(
-        title: 'Personal AI Advisor',
+        title: 'Clarity AI',
+        debugShowCheckedModeBanner: false,
         navigatorKey: NavigationService.navigatorKey,
-        theme: ThemeData(
-          primarySwatch: Colors.green,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
+        theme: NeoTheme.theme,
         home: const AuthWrapper(),
       ),
     );

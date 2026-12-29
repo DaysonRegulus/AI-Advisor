@@ -1,7 +1,6 @@
 <br/>
 <div align="center">
-  <!-- You can replace this with a real logo file later -->
-  <img src="frontend\assets\icons\icon.png" alt="Clarity AI Logo" width="100">
+  <img src="frontend/assets/icons/icon.png" alt="Clarity AI Logo" width="100">
   <h1 align="center">Clarity AI</h1>
   <p align="center">
     Your Personal Multi-Agent AI Companion for Holistic Self-Improvement.
@@ -18,7 +17,7 @@
   <img src="https://img.shields.io/badge/Python-3.9+-blue?logo=python" alt="Python">
   <img src="https://img.shields.io/badge/Backend-FastAPI-green?logo=fastapi" alt="FastAPI">
   <img src="https://img.shields.io/badge/Database-Supabase-green?logo=supabase" alt="Supabase">
-  <img src="https://img.shields.io/badge/AI-Google%20Gemini-purple" alt="Gemini">
+  <img src="https://img.shields.io/badge/AI-Groq-purple" alt="Groq">
   <img src="https://img.shields.io/badge/Deployment-Fly.io-violet?logo=fly" alt="Fly.io">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="License">
 </div>
@@ -27,7 +26,7 @@
 
 **Clarity AI** is a next-generation personal wellness application designed to provide holistic guidance and insights across all facets of life. It moves beyond single-purpose chatbots by integrating a suite of specialized AI coaches; from a personal trainer to a financial advisor; into a single, cohesive platform. Through reflective journaling, real-time feedback, and comprehensive progress tracking, Clarity AI empowers users to understand themselves better and take actionable steps towards their goals.
 
-This project is a full-stack, production-ready application showcasing a modern, scalable architecture using Flutter for the cross-platform mobile app and a high-performance FastAPI backend, all deployed on a global edge network.
+This is an active full-stack project built with Flutter and FastAPI, with a Docker-based deployment configuration for Fly.io.
 
 <br/>
 
@@ -51,7 +50,7 @@ This project is a full-stack, production-ready application showcasing a modern, 
 
 *   **Gamification & Engagement System:** Stay motivated by earning XP for completing tasks like journaling and logging meals. Level up and track your progress through a rewarding gamification layer.
 
-*   **Secure Authentication & User Data Isolation:** A complete, secure authentication system (Login, Signup, Session Management) built on Supabase, with Row Level Security (RLS) enabled at the database level to guarantee that user data is strictly isolated and protected.
+*   **Secure Authentication & User Data Isolation:** A complete, secure authentication system (Login, Signup, Session Management) built on Supabase, with database Row Level Security (RLS) intended to help isolate users' data.
 
 <!--
 ## 📸 Screenshots
@@ -73,10 +72,10 @@ This project is architected as a modern, decoupled full-stack application, with 
 | **Mobile App**    | [Flutter](https://flutter.dev/)                                                     | A cross-platform UI toolkit for building the native iOS and Android application from a single codebase. |
 | **State Mgmt**    | [Provider](https://pub.dev/packages/provider)                                       | For clean, scalable, and reactive state management across the Flutter application.                      |
 | **Backend API**   | [FastAPI](https://fastapi.tiangolo.com/) (Python)                                   | A high-performance, asynchronous web framework for building the RESTful API and WebSocket services.   |
-| **AI Model**      | [Google Gemini](https://deepmind.google/technologies/gemini/)                       | Powers the intelligence and conversational abilities of all AI agents.                                  |
+| **AI Provider**   | [Groq](https://groq.com/)                                                            | Provides chat completions for the AI coaches through the backend AI service.                                  |
 | **Database**      | [Supabase](https://supabase.com/) (PostgreSQL)                                      | The backend-as-a-service provider for the Postgres database, user authentication, and RLS.              |
 | **Real-time**     | WebSockets                                                                          | Enables instant, bi-directional communication for pushing live AI journal comments to the client.       |
-| **Deployment**    | [Docker](https://www.docker.com/), [Fly.io](https://fly.io/)                         | The backend is containerized with Docker and deployed globally on Fly.io's edge computing platform.     |
+| **Deployment**    | [Docker](https://www.docker.com/), [Fly.io](https://fly.io/)                         | The backend includes a Dockerfile and Fly.io configuration for deployment.     |
 
 ## 🚀 Getting Started
 
@@ -85,10 +84,10 @@ Follow these instructions to get a local copy of the project up and running for 
 ### Prerequisites
 
 Ensure you have the following tools installed on your machine:
-*   [Flutter SDK](https://docs.flutter.dev/get-started/install) (version 3.x or higher)
+*   [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart 3.8.1 or later, as specified in `frontend/pubspec.yaml`.
 *   [Python](https://www.python.org/downloads/) (version 3.9 or higher)
-*   [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-*   [Fly.io CLI (`flyctl`)](https://fly.io/docs/hands-on/install-flyctl/)
+*   A Supabase project and Groq API key for development.
+*   [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Fly.io CLI (`flyctl`)](https://fly.io/docs/hands-on/install-flyctl/) are only needed for container/deployment workflows.
 
 ### 1. Backend Setup
 
@@ -101,22 +100,24 @@ cd AI-Advisor/backend
 
 # 2. Create and activate a Python virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
 
 # 3. Install dependencies
 pip install -r requirements.txt
 
 # 4. Set up your environment secrets
 # Create a .env file by copying the template
-cp .env.template .env
+cp .env.example .env  # Windows PowerShell: Copy-Item .env.example .env
 
-# Now, open the .env file and fill in your actual secret keys from
-# your Supabase and Google AI project dashboards.
+# Open backend/.env and set SUPABASE_URL, SUPABASE_SERVICE_KEY,
+# SUPABASE_KEY and GROQ_API_KEY using your own development credentials.
 
 # 5. Run the development server
 uvicorn main:app --reload --host 0.0.0.0
 ```
-> **Note:** The server will be running at `http://127.0.0.1:8000`. You can access the interactive API documentation at `http://127.0.0.1:8000/docs`.
+Keep the Supabase service-role key and AI provider keys in the backend only. Do not commit `.env`, paste credentials into Flutter config, or enable debug prompt logging with real personal journal data. The chat service currently uses `GROQ_API_KEY` (its Python module retains the older `gemini_service.py` name). The example also lists `GEMINI_API_KEY`, but the current chat implementation uses Groq.
+
+> **Note:** Open `http://127.0.0.1:8000/` to check for a JSON response with `"status": "ok"`, and `http://127.0.0.1:8000/docs` to view the interactive API docs. The root check confirms startup, not that authentication or AI requests succeed.
 
 ### 2. Frontend Setup
 
@@ -127,12 +128,12 @@ With the backend running, you can now launch the Flutter application.
 cd ../frontend
 
 # 2. Set up your environment configuration
-# Create a config.dart file from the template
-# (You will need to create the file and copy the contents manually)
-# File: lib/config.dart
+# Copy the tracked template to the ignored local config file:
+cp lib/config.dart.example lib/config.dart  # Windows: Copy-Item lib/config.dart.example lib/config.dart
 
-# 3. In lib/config.dart, ensure the baseUrl for local development is active:
-# static const String baseUrl = 'http://10.0.2.2:8000';
+# 3. Keep the default baseUrl for the Android emulator (10.0.2.2:8000).
+# For an iOS simulator or Windows desktop use localhost:8000;
+# for a physical phone use your development computer's reachable LAN IP.
 
 # 4. Get all Flutter dependencies
 flutter pub get
@@ -145,10 +146,10 @@ flutter run
 
 The backend is configured for production deployment on [Fly.io](https://fly.io/) using Docker.
 
-1.  **Containerize the App:** The included `Dockerfile` uses a multi-stage build to create a lightweight, optimized production image.
-2.  **Set Secrets:** Production secrets are managed securely using Fly.io's encrypted secret store. They are never hardcoded or included in the Docker image.
+1.  **Containerize the App:** From `backend/`, the included `Dockerfile` installs requirements and starts Uvicorn on port 8000.
+2.  **Set Secrets:** Set credentials using Fly.io secrets rather than including them in the image or repository.
     ```bash
-    fly secrets set SUPABASE_URL="..." GEMINI_API_KEY="..." ...
+    fly secrets set SUPABASE_URL="..." SUPABASE_SERVICE_KEY="..." SUPABASE_KEY="..." GROQ_API_KEY="..."
     ```
 3.  **Deploy:** A single command builds the image, pushes it to the registry, and deploys it globally.
     ```bash
@@ -166,7 +167,7 @@ This project is an active work-in-progress. Future enhancements include:
 *   [x] Scalable AI Memory architecture.
 *   [x] **Trackers:** Implement trackers for Weight, Water, Fitness, and Habits.
 *   [x] **User Authentication:** Full sign-up, login, and profile management flow.
-*   [x] **Deployment:** Host the backend on a public cloud service like Render.
+*   [x] **Deployment configuration:** Docker and Fly.io.
 *   [ ] **Skill Tree:** Design and build a deep, gamified skill tree for personal development.
 *   [ ] **UI/UX Polish:** Further refine the user interface and experience.
 
